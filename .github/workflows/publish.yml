@@ -45,14 +45,14 @@ jobs:
           short=$(curl -fsS --max-time 20 "https://island-fund.pages.dev/_app/version.json?t=$(date +%s)" | jq -r '.version // empty' | sed 's/.*\.//')
           [[ "$short" =~ ^[0-9a-f]{7,40}$ ]] || { echo "island-fund.pages.dev/_app/version.json: no commit"; exit 1; }
           # (the job's own token: unauthenticated API calls share the runner's IP limit and get 403)
-          sha=$(curl -fsS --max-time 20 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/huangwaylon/fitness/commits/$short" | jq -r '.sha // empty')
+          sha=$(curl -fsS --max-time 20 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/waymu/fitness/commits/$short" | jq -r '.sha // empty')
           [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "GitHub's API: no commit for $short"; exit 1; }
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
       - name: fitness at that commit (app/, without its big static files but the trips' and trails')
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
-          repository: huangwaylon/fitness
+          repository: waymu/fitness
           ref: ${{ steps.fitness.outputs.sha }}
           path: fitness
           persist-credentials: false
