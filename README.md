@@ -1,7 +1,6 @@
 # umeway.github.io
 
-Our small shared site: the friends' viewer of our trips and trails, deployed from here at the root. `/ume/`, the
-calendar, is a separate repo ([umeway/ume](https://github.com/umeway/ume)) with its own Pages site.
+Our small shared site: the friends' viewer of our trips and trails, deployed from here at the root.
 
 The viewer opens only with a link, `https://umeway.github.io/#<token>`. The page reads our relay live, and answers only
 while the share is on and unexpired; otherwise it says 「このリンクは使えません」 or that it has expired. Search engines

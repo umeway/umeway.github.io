@@ -1,7 +1,7 @@
 #
 # Builds the friends' viewer (`npm run build:pub`: a trips or trails share, https://umeway.github.io/#<token>) from the
 # fitness commit live on island-fund.pages.dev and deploys it at the root, over this repo's own files (the viewer's win
-# a clash; /ume/, the calendar, is umeway/ume's own Pages site, not this deploy's). The viewer holds no share:
+# a clash). The viewer holds no share:
 # a visit reads the relay live (`POST /share`), so this needs no secret. Nightly (the viewer follows fitness's deploys
 # within a day) and by hand (Actions › Publish › Run workflow). This repo: Settings › Pages › Source: GitHub Actions.
 name: Publish
